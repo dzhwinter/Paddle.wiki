@@ -36,7 +36,7 @@ mxnet
 
 mxnet原生支持单机多GPU，多机多GPU需要重新条件编译。在mxnet的模块中，由Module提供多GPU负载配置，用均衡各个GPU的计算负载，KVStore 配置选项—kv_store type 为local运行在单机多CPU上，配置为device运行在单机多GPU上。多机多GPU需要指定USE_DIST_KVSTORE=1重新编译，然后配置为dist_device_sync。
 
-        mxnet没有给API暴露GPU的通信接口，统一封装在KVstore里的Push/Pull接口中，单机和多机实现为不同版本的KVstore子类。在C++底层实现了BroadCast, AllReduce，但是没有给用户提供Broadcast, AllReduce Operator
+mxnet没有给API暴露GPU的通信接口，统一封装在KVstore里的Push/Pull接口中，单机和多机实现为不同版本的KVstore子类。在C++底层实现了BroadCast, AllReduce，但是没有给用户提供Broadcast, AllReduce Operator
 
         示例代码如下:
 
